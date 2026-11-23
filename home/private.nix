@@ -15,6 +15,7 @@
     ./modules/zeditor.nix
     ./modules/kscreen.nix
     ./modules/wakatime.nix
+    ./modules/claude.nix
   ];
 
   home.packages = with pkgs; [
@@ -26,7 +27,6 @@
     binutils # ar and stuff
     borgbackup
     cifs-utils
-    unstable.claude-code
     claude-agent-acp
     cmake
     cmctl
