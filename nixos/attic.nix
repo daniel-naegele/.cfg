@@ -1,10 +1,13 @@
-# Pull from and push to the `personal` attic cache at https://cache.men.sh (hosted in the homelab,
-# see the infra repo's README, "Public access").
+# Pull from and push to the private `personal` attic cache at https://cache.men.sh (hosted in the
+# homelab, see the infra repo's README, "Public access").
 #
-# Only this machine's system closure (NixOS + home-manager) gets pushed. It's built from this
-# public repo, so the public cache never holds anything that isn't already public. This is
-# deliberately not `attic watch-store`: that would push every new store path, including the source
-# of any repo that `nix develop`/`nix build` copies into the store, e.g. work projects.
+# `attic watch-store` pushes every new path in this store that cache.nixos.org doesn't have, so
+# builds of other flakes (work projects included) are shared between neon and xenon. Those
+# flakes' sources get pushed too, which is why the cache is private: pulling needs this host's
+# token as well (the netrc below).
+#
+# Paths added while offline or while attic is down aren't retried; `attic push personal <path>`
+# catches them up by hand.
 {
   config,
   lib,
@@ -13,49 +16,51 @@
 }:
 let
   # Printed by `attic cache info men:personal`. Pulling and pushing stay off until it's set and
-  # this host's push token (attic_push_token_<hostname>) is in secrets/personal.yaml.
+  # this host's token (attic_push_token_<hostname>) is in secrets/personal.yaml.
   cachePublicKey = null;
 in
 lib.mkIf (cachePublicKey != null) {
   nix.settings = {
-    # Behind cache.nixos.org (40). attic also skips paths cache.nixos.org already has on push.
+    # Behind cache.nixos.org (40).
     extra-substituters = [ "https://cache.men.sh/personal?priority=50" ];
     extra-trusted-public-keys = [ cachePublicKey ];
+    netrc-file = config.sops.templates."attic-netrc".path;
   };
 
+  # Push + pull on `personal` only. Doubles as the pull credential: attic takes the token as the
+  # netrc password.
   sops.secrets.attic_push_token.key = "attic_push_token_${config.networking.hostName}";
+  sops.templates."attic-netrc".content = ''
+    machine cache.men.sh
+    password ${config.sops.placeholder.attic_push_token}
+  '';
 
-  environment.etc."attic-push/config.toml".text = ''
+  environment.etc."attic-watch-store/config.toml".text = ''
     default-server = "men"
     [servers.men]
     endpoint = "https://cache.men.sh/"
     token-file = "${config.sops.secrets.attic_push_token.path}"
   '';
 
-  systemd.services.attic-push = {
-    description = "Push the current system closure to the personal attic cache";
+  systemd.services.attic-watch-store = {
+    description = "Push new Nix store paths to the personal attic cache";
+    wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     environment = {
-      HOME = "/var/lib/attic-push";
-      XDG_CONFIG_HOME = "/var/lib/attic-push/.config";
+      HOME = "/var/lib/attic-watch-store";
+      XDG_CONFIG_HOME = "/var/lib/attic-watch-store/.config";
     };
     preStart = ''
-      install -D -m 0644 /etc/attic-push/config.toml "$XDG_CONFIG_HOME/attic/config.toml"
+      install -D -m 0644 /etc/attic-watch-store/config.toml "$XDG_CONFIG_HOME/attic/config.toml"
     '';
     serviceConfig = {
-      Type = "oneshot";
-      StateDirectory = "attic-push";
-      # Already-pushed paths are skipped, so re-running against an unchanged system is cheap.
-      ExecStart = "${lib.getExe pkgs.attic-client} push personal /run/current-system";
+      StateDirectory = "attic-watch-store";
+      ExecStart = "${lib.getExe pkgs.attic-client} watch-store personal";
+      # Laptops go offline; keep retrying.
+      Restart = "always";
+      RestartSec = "30s";
       Nice = 19;
-    };
-  };
-  systemd.timers.attic-push = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "10min";
-      OnUnitInactiveSec = "1h";
     };
   };
 }
