@@ -246,11 +246,15 @@
     enable = true;
     enableZshIntegration = true;
     defaultCommand = "fd --type f";
-    fileWidgetCommand = "fd --type f";
-    fileWidgetOptions = [ "--preview '${pkgs.bat}/bin/bat {}'" ];
-    changeDirWidgetCommand = "fd --type d";
-    changeDirWidgetOptions = [ "--preview '${pkgs.tree}/bin/tree -C {} | head -200'" ];
-    historyWidgetOptions = [
+    fileWidget = {
+      command = "fd --type f";
+      options = [ "--preview '${pkgs.bat}/bin/bat {}'" ];
+    };
+    changeDirWidget = {
+      command = "fd --type d";
+      options = [ "--preview '${pkgs.tree}/bin/tree -C {} | head -200'" ];
+    };
+    historyWidget.options = [
       "--sort"
       "--exact"
     ];
