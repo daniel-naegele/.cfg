@@ -12,6 +12,8 @@
 }:
 
 {
+  imports = [ ./attic.nix ];
+
   sops = {
     defaultSopsFile = ../secrets/personal.yaml;
     secrets = {
