@@ -2,10 +2,10 @@
   description = "NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix.url = "github:NixOS/nix";
-    home-manager.url = "github:rycee/home-manager/release-26.05";
+    home-manager.url = "github:rycee/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nix-doom-emacs.url = "github:nix-community/nix-doom-emacs";

@@ -146,7 +146,6 @@
 
   programs.firefox = {
     enable = true;
-    # Opts into the >=26.05 XDG default early; activation script below migrates the data.
     configPath = "${config.xdg.configHome}/mozilla/firefox";
   };
 
