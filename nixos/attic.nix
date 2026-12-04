@@ -17,7 +17,7 @@
 let
   # Printed by `attic cache info men:personal`. Pulling and pushing stay off until it's set and
   # this host's token (attic_push_token_<hostname>) is in secrets/personal.yaml.
-  cachePublicKey = null;
+  cachePublicKey = "personal:55gbMed+Qw0nJqPBTzfxHd36rjGqRtMw1yPykulQ6kU=";
 in
 lib.mkIf (cachePublicKey != null) {
   nix.settings = {
