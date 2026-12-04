@@ -61,9 +61,9 @@
     kube-capacity
     libreoffice
     libtiff
-    ltex-ls
+    ltex-ls-plus
     losslesscut-bin
-    minio-client
+    rclone
     musescore
     nextcloud-client
     nil

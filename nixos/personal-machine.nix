@@ -63,7 +63,6 @@
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
   boot.zfs.unsafeAllowHibernation = true;
-  boot.initrd.systemd.enable = true;
   services.zfs.autoScrub.enable = true;
 
   zramSwap = {
