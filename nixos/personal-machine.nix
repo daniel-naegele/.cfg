@@ -37,7 +37,7 @@
       allowBrickingMyMachine = false;
       autoReboot = true;
     };
-    configurationLimit = 8;
+    configurationLimit = 4;
     measuredBoot = {
       enable = true;
       pcrs = [
