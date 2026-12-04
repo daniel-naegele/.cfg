@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Nix flake managing NixOS system configuration and home-manager user environments for multiple hosts. The primary host is `neon` (Framework 12th-gen Intel laptop) and there's also `xenon` (AMD/Nvidia tower) — both run NixOS with KDE Plasma 6.
 
-The flake pins to `nixos-26.05` stable, with selective packages pulled from `nixos-unstable` via the `unstable` argument.
+The flake pins to `nixos-26.11` stable, with selective packages pulled from `nixos-unstable` via the `unstable` argument.
 
 ## Applying changes
 
@@ -70,9 +70,9 @@ Two types of outputs are built:
 
 | Input | Purpose |
 |---|---|
-| `nixpkgs` | nixos-26.05 stable |
+| `nixpkgs` | nixos-26.11 stable |
 | `unstable` | nixos-unstable (accessed via `unstable` arg) |
-| `home-manager` | release-26.05, follows nixpkgs |
+| `home-manager` | release-26.11, follows nixpkgs |
 | `nixos-hardware` | Framework 12th-gen Intel module |
 | `sops-nix` | Secret management via age keys |
 | `lanzaboote` | Secure boot (replaces systemd-boot) |

@@ -37,7 +37,7 @@
       allowBrickingMyMachine = false;
       autoReboot = true;
     };
-    configurationLimit = 8;
+    configurationLimit = 4;
     measuredBoot = {
       enable = true;
       pcrs = [
@@ -63,7 +63,6 @@
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.forceImportRoot = false;
   boot.zfs.unsafeAllowHibernation = true;
-  boot.initrd.systemd.enable = true;
   services.zfs.autoScrub.enable = true;
 
   zramSwap = {

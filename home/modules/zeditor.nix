@@ -1,4 +1,5 @@
 {
+  pkgs,
   unstable,
   ...
 }:
@@ -202,7 +203,7 @@
           };
         };
         ltex = {
-          binary.path_lookup = true;
+          binary.path = "${pkgs.ltex-ls-plus}/bin/ltex-ls-plus";
           settings = {
             ltex = {
               language = "en-US";
