@@ -64,6 +64,9 @@
     HibernateDelaySec = "2h";
   };
 
+  # pam_fprintd blocks SDDM password login for 30s; kwallet needs the password anyway
+  security.pam.services.sddm.fprintAuth = false;
+
   # libvirtd doesn't properly set up resolution and GPU acceleration
   #
   # boot.extraModulePackages = [ config.boot.kernelPackages.exfat-nofuse ];
