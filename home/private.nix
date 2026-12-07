@@ -43,6 +43,7 @@
     fontforge-gtk
     gcc
     gimp
+    glab
     go
     golangci-lint
     google-chrome
