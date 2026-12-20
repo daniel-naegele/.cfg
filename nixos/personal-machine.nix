@@ -65,15 +65,8 @@
   boot.zfs.unsafeAllowHibernation = true;
   services.zfs.autoScrub.enable = true;
 
-  zramSwap = {
-    enable = true;
-    memoryPercent = 50;
-    priority = 100;
-  };
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 180;
-    "vm.page-cluster" = 0;
-  };
+  # zswap instead of zram: zram pages stay in RAM and break hibernation image creation
+  boot.zswap.enable = true;
 
   networking.networkmanager = {
     # explicit so NetworkManager-wait-online succeeds

@@ -110,8 +110,7 @@
             type = "swap";
             resumeDevice = true; # wires boot.resumeDevice automatically
             randomEncryption = false; # MUST be false — required for hibernation resume
-            priority = -2; # low priority: zram absorbs normal pressure,
-            # this LV is only really touched for hibernate
+            priority = -2; # zswap sits in front of this LV
           };
         };
         zpool = {
