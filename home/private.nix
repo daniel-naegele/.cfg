@@ -50,6 +50,7 @@
     gopls
     gpu-screen-recorder
     gucharmap
+    halloy
     helm-ls
     # gcc_multi # ld.bfd conflicts with binutils-wapper's
     hicolor-icon-theme
